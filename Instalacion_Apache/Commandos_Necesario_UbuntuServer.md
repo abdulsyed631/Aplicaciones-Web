@@ -667,3 +667,28 @@ ls -lahR /home/abdul
 **Author:** Abdul  
 **Topic:** Ubuntu Server / Linux Administration  
 **Category:** File System Management
+
+Examples
+1. Force delete a folder:
+rm -rf /home/abdul/Documents/old_folder
+
+
+2. Force delete a file:
+rm -f /home/abdul/notes.txt
+
+
+3. Delete multiple folders:
+rm -rf folder1 folder2 folder3
+
+
+4. Delete everything inside a folder but keep the folder:
+rm -rf /home/abdul/Documents/*
+
+
+5. Delete hidden and regular contents too:
+rm -rf /home/abdul/Documents/{*,.[!.]*,..?*}
+
+
+
+
+
