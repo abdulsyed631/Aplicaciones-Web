@@ -7,11 +7,7 @@
 |rmdir carpeta | Eliminar carpeta vacía |
 |rm -r carpeta         |       Eliminar carpeta                        |
 |  find / -name archivo       |                 Buscar archivo              |
-|         |                               |
-|         |                               |
-|         |                               |
-|         |                               |
-|         |                               |
+
 
 
 
