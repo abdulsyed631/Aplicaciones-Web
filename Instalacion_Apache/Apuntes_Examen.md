@@ -120,5 +120,115 @@ and if 1 folder 2 files then
 <img width="904" height="209" alt="image" src="https://github.com/user-attachments/assets/5eda0794-6e91-4379-a7ff-edac337d1792" />
 <img width="434" height="239" alt="image" src="https://github.com/user-attachments/assets/67ec8b11-e297-4cfd-a05d-274774ea190a" />
 
+-----------------------
+Create Folders and HTML Pages
+
+# Create directories
+sudo mkdir -p /var/www/lab3/publico /var/www/lab3/intranet /var/www/lab3/extra8989 /var/www/extra9999
+
+# Create sample HTML files
+echo "<h1>Inicio Publico Lab3</h1>" | sudo tee /var/www/lab3/publico/index.html
+echo "<h1>Pagina Info Lab3</h1>" | sudo tee /var/www/lab3/publico/info.html
+echo "<h1>Portal Privado Lab3</h1>" | sudo tee /var/www/lab3/intranet/portal.html
+echo "<h1>Puerto 8989 Lab3</h1>" | sudo tee /var/www/lab3/extra8989/index.html
+echo "<h1>Puerto 9999 Activo</h1>" | sudo tee /var/www/extra9999/index.html
+
+
+3. Configure Basic Authentication (.htpasswd)
+
+Create the password file and first user (use -c only for the first user; omit -c when adding more users later):
+
+sudo htpasswd -c /etc/apache2/.htpasswd adminlab
+
+
+Verify the user was created:
+
+cat /etc/apache2/.htpasswd
+
+
+4. Open Custom Ports in ports.conf
+
+Apache only listens on port 80 by default. Add a Listen directive for every custom port in /etc/apache2/ports.conf:
+
+sudo nano /etc/apache2/ports.conf
+
+
+Ensure all required ports are present:
+
+Listen 80
+Listen 8181
+Listen 9191
+Listen 8989
+Listen 9999
+
+
+Verify active Listen lines:
+
+grep -E "^Listen" /etc/apache2/ports.conf
+
+
+5. VirtualHost Configurations (/etc/apache2/sites-available/)
+
+Important: Configuration files inside /etc/apache2/sites-available/ must end with .conf for a2ensite to recognize them.
+
+Option A: Multi-Port Configuration (/etc/apache2/sites-available/lab3.conf)
+
+# Public Site (Port 8181)
+<VirtualHost *:8181>
+    ServerName www.lab3.local
+    DocumentRoot /var/www/lab3/publico
+    DirectoryIndex index.html
+</VirtualHost>
+
+# Password-Protected Intranet (Port 9191)
+<VirtualHost *:9191>
+    ServerName www.lab3.local
+    DocumentRoot /var/www/lab3/intranet
+    DirectoryIndex portal.html
+
+    <Directory /var/www/lab3/intranet>
+        AuthType Basic
+        AuthName "Intranet Lab3"
+        AuthUserFile /etc/apache2/.htpasswd
+        Require valid-user
+    </Directory>
+</VirtualHost>
+
+# Extra Lab3 Site (Port 8989)
+<VirtualHost *:8989>
+    ServerName www.lab3.local
+    DocumentRoot /var/www/lab3/extra8989
+
+    <Directory /var/www/lab3/extra8989>
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+
+Option B: Separate Site File (/etc/apache2/sites-available/puerto9999.conf)
+
+<VirtualHost *:9999>
+    ServerName www.puerto9999.local
+    DocumentRoot /var/www/extra9999
+
+    <Directory /var/www/extra9999>
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+
+6. Enable Sites, Validate Syntax & Restart Apache
+
+# Enable custom sites and disable default welcome site
+sudo a2ensite lab3.conf
+sudo a2ensite puerto9999.conf
+sudo a2dissite 000-default.conf
+
+# Check configuration syntax before restarting
+sudo apachectl configtest
+
+# Apply changes
+sudo systemctl restart apache2
+sudo systemctl is-active apache2
 
 
