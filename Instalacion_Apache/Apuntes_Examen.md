@@ -32,4 +32,43 @@ Instalar apache2-utils
 ```
 sudo apt-get install -y apache2-utils
 ```
+Y despues Crear Usario  ``Alumno`` con commando -
+```
+sudo htpasswd -c /etc/apache2/.htpasswd abdullah
+```
+<img width="614" height="165" alt="image" src="https://github.com/user-attachments/assets/ae93d98f-51fd-417c-96ab-d0df9ce15525" />
+<img width="851" height="65" alt="image" src="https://github.com/user-attachments/assets/9945e431-e02d-4dd3-ab64-4b991f1b34ff" />
+
+password is 1234 username is abdullah 
+
+<img width="888" height="103" alt="image" src="https://github.com/user-attachments/assets/cdc8e240-8466-4f59-86cd-82d7dcd0a95b" />
+
+# Acordar para crear usario y poner contrasena 
+entra en `` /etc/apache2/.htpasswd (__Y poner el usaruo que quieres__  ) ``
+
+# Paso 3 Anadir port 9999 in nano o cual quere numero que pida 
+
+para configurar eso entramos en el 
+```
+sudo nano /etc/apache2/ports.conf
+```
+Y anadimos el listen y puerto done queremos usar en ese caso ponemos 9999
+
+<img width="850" height="301" alt="image" src="https://github.com/user-attachments/assets/a00979af-e9ab-4737-97e7-8f00407acb2e" />
+
+guardamos y salimos
+
+```
+no nesesary justr to verify grep -E "^Listen" /etc/apache2/ports.conf
+```
+
+# PASO 4 Write smr.conf in nano 
+abre ```sudo nano /etc/apache2/sites-available/smr.conf```
+<img width="872" height="362" alt="image" src="https://github.com/user-attachments/assets/2ff6e8ab-d89a-4b22-99c1-d49f67cafd2d" />
+y pegamos esto 
+
+# PASO 5 Enable el SITE 
+Run this
+```systemctl reload apache2```
+```sudo a2ensite smr.conf```
 
