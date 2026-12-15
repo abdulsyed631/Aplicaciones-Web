@@ -112,3 +112,13 @@ verificacions
 
 
 
+---------
+
+#
+
+and if 1 folder 2 files then 
+<img width="904" height="209" alt="image" src="https://github.com/user-attachments/assets/5eda0794-6e91-4379-a7ff-edac337d1792" />
+<img width="434" height="239" alt="image" src="https://github.com/user-attachments/assets/67ec8b11-e297-4cfd-a05d-274774ea190a" />
+
+
+
