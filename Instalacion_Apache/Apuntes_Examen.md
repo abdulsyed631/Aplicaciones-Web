@@ -14,7 +14,7 @@
 
 Ahora crear archivos necesarios (Ejemplo ahora creo (WEB) y (INTRANET) ) 
 
-sudo mkdir -p /var/www/smr/web /var/www/smr/intranet
+```sudo mkdir -p /var/www/smr/web /var/www/smr/intranet```
 # para verifcar que estan creadas
 ls -ld /var/www/smr/web /var/www/smr/intranet
 
