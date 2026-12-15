@@ -4,6 +4,9 @@
 ```systemctl is-active apache2```
 
 
+``` OR sudo apt-get update && sudo apt-get install -y apache2 apache2-utils ```
+
+
 <img width="955" height="98" alt="instalacion apache" src="https://github.com/user-attachments/assets/af4b7382-5740-45d2-bebf-0c90d2c0b3a1" />
 
 
