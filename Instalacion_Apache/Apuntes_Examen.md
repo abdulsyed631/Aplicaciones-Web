@@ -76,12 +76,13 @@ y pegamos esto
 Run this
 ```systemctl reload apache2```
 ```
-sudo a2ensite smr.conf
+sudo a2ensite __smr.conf__
 sudo a2dissite 000-default.conf
 sudo apachectl configtest
 sudo systemctl restart apache2
 
 ```
+Write a2ensute of your .conf folder
 
 B) Por nombre, desde una segunda VM
 Como en el anfitrión no tenéis permisos para editar el fichero hosts, hacedlo en otra VM donde sí seáis
