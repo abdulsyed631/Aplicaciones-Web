@@ -78,6 +78,16 @@ sudo systemctl restart apache2
 
 ```
 
+B) Por nombre, desde una segunda VM
+Como en el anfitrión no tenéis permisos para editar el fichero hosts, hacedlo en otra VM donde sí seáis
+administradores (debe estar en la misma red que la primera):
+
+```sudo nano /etc/hosts``` 
+Añadid una línea con la IP de la primera VM y el nombre:
+```192.168.56.10          www.smr.com```
+
+
+
 verificacions 
 ``` sudo apachectl configtest ```
 ``` sudo systemctl is-active apache2 ```
