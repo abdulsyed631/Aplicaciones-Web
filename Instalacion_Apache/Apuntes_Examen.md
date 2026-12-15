@@ -78,3 +78,13 @@ sudo systemctl restart apache2
 
 ```
 
+verificacions 
+``` sudo apachectl configtest ```
+``` sudo systemctl is-active apache2 ```
+<img width="829" height="216" alt="image" src="https://github.com/user-attachments/assets/8af4b132-ae10-4039-8488-127ea4bbf298" />
+
+<img width="787" height="372" alt="image" src="https://github.com/user-attachments/assets/bd1c2896-29fc-4aa0-b7c4-1408e1621cd6" />
+<img width="836" height="199" alt="image" src="https://github.com/user-attachments/assets/f39c21f7-4781-4d1d-a26c-52b83e16194f" />
+
+
+
