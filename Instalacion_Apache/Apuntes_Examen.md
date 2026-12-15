@@ -70,5 +70,11 @@ y pegamos esto
 # PASO 5 Enable el SITE 
 Run this
 ```systemctl reload apache2```
-```sudo a2ensite smr.conf```
+```
+sudo a2ensite smr.conf
+sudo a2dissite 000-default.conf
+sudo apachectl configtest
+sudo systemctl restart apache2
+
+```
 
