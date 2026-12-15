@@ -64,8 +64,11 @@ no nesesary justr to verify grep -E "^Listen" /etc/apache2/ports.conf
 ```
 
 # PASO 4 Write smr.conf in nano 
-abre ```sudo nano /etc/apache2/sites-available/__smr__.conf```
-Dont write smr its example write what ever is your folder name
+abre 
+```
+sudo nano /etc/apache2/sites-available/__smr__.conf
+```
+```Dont write smr its example write what ever is your folder name``` 
 <img width="872" height="362" alt="image" src="https://github.com/user-attachments/assets/2ff6e8ab-d89a-4b22-99c1-d49f67cafd2d" />
 y pegamos esto 
 
