@@ -82,9 +82,13 @@ B) Por nombre, desde una segunda VM
 Como en el anfitrión no tenéis permisos para editar el fichero hosts, hacedlo en otra VM donde sí seáis
 administradores (debe estar en la misma red que la primera):
 
-```sudo nano /etc/hosts``` 
+```
+sudo nano /etc/hosts
+``` 
 Añadid una línea con la IP de la primera VM y el nombre:
-```192.168.56.10          www.smr.com```
+```
+192.168.56.10          www.smr.com
+```
 
 
 
